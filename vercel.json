@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    {
+      "path": "/api/cron/sync?category=gold",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/sync?category=silver",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/cron/sync?category=currency",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/sync?category=petroleum",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/sync?category=crypto",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/cron/sync?category=stock",
+      "schedule": "0 20 * * 1-5"
+    }
+  ]
+}
