@@ -1,4 +1,5 @@
 import type { MarketCategory } from "./types";
+import { PAKISTAN_TIME_ZONE, PAKISTAN_TIME_ZONE_LABEL } from "@/lib/time-zone";
 
 export type TickerQuote = {
   symbol: string;
@@ -268,8 +269,8 @@ export function formatTickerTime(value: string | null): string {
     minute: "2-digit",
     second: "2-digit",
     hourCycle: "h23",
-    timeZone: "UTC",
-  }).format(timestamp)} UTC`;
+    timeZone: PAKISTAN_TIME_ZONE,
+  }).format(timestamp)} ${PAKISTAN_TIME_ZONE_LABEL}`;
 }
 
 export function getTickerStatus(

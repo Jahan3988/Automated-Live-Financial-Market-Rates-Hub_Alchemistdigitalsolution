@@ -24,6 +24,7 @@ import {
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { PAKISTAN_TIME_ZONE, PAKISTAN_TIME_ZONE_LABEL } from "@/lib/time-zone";
 import {
   useCallback,
   useEffect,
@@ -152,16 +153,15 @@ function displayTime(value: string | null): string {
   if (!Number.isFinite(date.getTime())) {
     return "Time unavailable";
   }
-  return new Intl.DateTimeFormat("en-GB", {
+  return `${new Intl.DateTimeFormat("en-GB", {
     day: "2-digit",
     month: "short",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
     hourCycle: "h23",
-    timeZone: "UTC",
-    timeZoneName: "short",
-  }).format(date);
+    timeZone: PAKISTAN_TIME_ZONE,
+  }).format(date)} ${PAKISTAN_TIME_ZONE_LABEL}`;
 }
 
 function displayDuration(value: number | null): string {
@@ -256,7 +256,7 @@ export function AdminLogin({
             <i /><i /><i />
           </span>
           <span>
-            <strong>MERIDIAN</strong>
+            <strong>PAK MARKET</strong>
             <small>OPERATIONS CONSOLE</small>
           </span>
         </div>
@@ -789,7 +789,7 @@ export function AdminConsole() {
             </section>
             <footer className="admin-footer">
               <span><ShieldCheck size={13} /> Server-authorized · private logs</span>
-              <span>All timestamps shown in UTC</span>
+              <span>All timestamps shown in Pakistan time (PKT)</span>
             </footer>
           </main>
         </div>
@@ -814,7 +814,7 @@ function AdminSidebar({
     <aside className={`admin-sidebar${mobile ? " admin-sidebar--mobile" : ""}`}>
       <Link className="admin-brand" href="/admin" onClick={onNavigate}>
         <span className="admin-brand__mark" aria-hidden="true"><i /><i /><i /></span>
-        <span><strong>MERIDIAN</strong><small>OPERATIONS</small></span>
+        <span><strong>PAK MARKET</strong><small>OPERATIONS</small></span>
       </Link>
       <div className="admin-sidebar__label">CONTROL ROOM</div>
       <nav className="admin-nav" aria-label="Operations navigation">
@@ -1099,7 +1099,7 @@ function LogTable({
               <th scope="col">Records</th>
               <th scope="col">Duration</th>
               <th scope="col">Error / notice</th>
-              <th scope="col">Run time · UTC</th>
+              <th scope="col">Run time · PKT</th>
             </tr>
           </thead>
           <tbody>

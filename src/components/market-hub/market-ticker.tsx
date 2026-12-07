@@ -122,13 +122,13 @@ export function MarketTicker({ theme }: MarketTickerProps) {
   return (
     <main className="ticker-widget" data-theme={theme}>
       <header className="ticker-widget__masthead">
-        <div className="ticker-widget__brand" aria-label="Meridian market ticker">
+        <div className="ticker-widget__brand" aria-label="Pak Market ticker">
           <span className="ticker-widget__brand-mark" aria-hidden="true">
             <i />
             <i />
             <i />
           </span>
-          <span className="ticker-widget__brand-name">MERIDIAN</span>
+          <span className="ticker-widget__brand-name">PAK MARKET</span>
           <span className="ticker-widget__brand-divider" aria-hidden="true" />
           <span className="ticker-widget__brand-detail">MARKET TAPE</span>
         </div>

@@ -56,7 +56,7 @@ export function SideNavigation({
       <Link className="brand" href="/" onClick={() => onNavigate?.("overview")}>
         <BrandMark />
         <span className="brand__copy">
-          <strong>MERIDIAN</strong>
+          <strong>PAK MARKET</strong>
           <small>MARKET INTELLIGENCE</small>
         </span>
       </Link>
@@ -124,7 +124,7 @@ export function SideNavigation({
           <span className="sidebar-health__note">Verified source status</span>
         </div>
         <div className="sidebar-footer">
-          <span>© Meridian</span>
+          <span>© Pak Market</span>
           <span>Data with provenance</span>
         </div>
       </div>

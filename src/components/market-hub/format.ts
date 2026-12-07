@@ -1,4 +1,5 @@
 import type { MarketCategory, MarketRate } from "./types";
+import { PAKISTAN_TIME_ZONE, PAKISTAN_TIME_ZONE_LABEL } from "@/lib/time-zone";
 
 const categoryLabels: Record<MarketCategory, string> = {
   gold: "Gold",
@@ -99,15 +100,15 @@ export function formatTimestamp(value: string | null | undefined): string {
   if (Number.isNaN(timestamp.getTime())) {
     return "Time unavailable";
   }
-  return new Intl.DateTimeFormat("en", {
+  const formatted = new Intl.DateTimeFormat("en", {
     year: "numeric",
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "UTC",
-    timeZoneName: "short",
+    timeZone: PAKISTAN_TIME_ZONE,
   }).format(timestamp);
+  return `${formatted} ${PAKISTAN_TIME_ZONE_LABEL}`;
 }
 
 export function formatTime(value: string | null | undefined): string {
@@ -118,12 +119,12 @@ export function formatTime(value: string | null | undefined): string {
   if (Number.isNaN(timestamp.getTime())) {
     return "—";
   }
-  return new Intl.DateTimeFormat("en", {
+  const formatted = new Intl.DateTimeFormat("en", {
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "UTC",
-    timeZoneName: "short",
+    timeZone: PAKISTAN_TIME_ZONE,
   }).format(timestamp);
+  return `${formatted} ${PAKISTAN_TIME_ZONE_LABEL}`;
 }
 
 export function formatShortDate(value: string): string {
@@ -134,7 +135,7 @@ export function formatShortDate(value: string): string {
   return new Intl.DateTimeFormat("en", {
     month: "short",
     day: "numeric",
-    timeZone: "UTC",
+    timeZone: PAKISTAN_TIME_ZONE,
   }).format(timestamp);
 }
 

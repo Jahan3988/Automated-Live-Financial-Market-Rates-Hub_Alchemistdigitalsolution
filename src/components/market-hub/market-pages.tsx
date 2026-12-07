@@ -1094,9 +1094,9 @@ function MarketPageShell({
                 : children}
 
               <footer className="page-footer">
-                <span>MERIDIAN MARKET INTELLIGENCE</span>
+                <span>PAK MARKET INTELLIGENCE</span>
                 <span>Published data only · verify local quotations with the attributed source</span>
-                <span>All timestamps shown in UTC</span>
+                <span>All timestamps shown in Pakistan time (PKT)</span>
               </footer>
             </motion.div>
           </main>

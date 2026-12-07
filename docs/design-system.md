@@ -1,6 +1,6 @@
-# Meridian Market Intelligence Design System
+# Pak Market Intelligence Design System
 
-Meridian is a source-first financial information interface for global and
+Pak Market is a source-first financial information interface for global and
 Pakistani markets. Its visual language pairs an institutional navy terminal
 with a restrained champagne accent, compact data typography, and clear status
 signals. It is intentionally not a generic admin dashboard.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   formatTickerChange,
+  formatTickerTime,
   formatTickerValue,
   getTickerDirection,
   getTickerStatus,
@@ -67,6 +68,10 @@ describe("standalone ticker helpers", () => {
     expect(formatTickerValue(null, 2)).toBe("—");
     expect(formatTickerChange("0.5")).toBe("+0.50%");
     expect(formatTickerChange(null)).toBe("—");
+  });
+
+  it("formats ticker timestamps in Pakistan Standard Time", () => {
+    expect(formatTickerTime("2026-12-07T01:00:00.000Z")).toBe("06:00:00 PKT");
   });
 
   it("labels stale and unconfirmed quotes instead of presenting them as live", () => {

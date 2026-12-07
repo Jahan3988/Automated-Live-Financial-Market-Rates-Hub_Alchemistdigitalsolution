@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Meridian | Market Intelligence",
-    template: "%s | Meridian",
+    default: "Pak Market | Market Intelligence",
+    template: "%s | Pak Market",
   },
   description:
     "A source-attributed view of global and Pakistani financial markets, prices, and historical movement.",

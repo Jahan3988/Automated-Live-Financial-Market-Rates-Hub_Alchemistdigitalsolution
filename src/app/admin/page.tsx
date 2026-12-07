@@ -38,7 +38,7 @@ async function AdminAccess() {
 function AdminGateFallback() {
   return (
     <main className="admin-auth-shell admin-auth-shell--loading">
-      <span className="admin-auth-shell__brand">MERIDIAN / OPERATIONS</span>
+      <span className="admin-auth-shell__brand">PAK MARKET / OPERATIONS</span>
       <span className="admin-auth-shell__loading">Verifying administrator session</span>
     </main>
   );

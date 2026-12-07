@@ -27,6 +27,7 @@ import {
   Toast,
 } from "./components";
 import { Icon } from "./icons";
+import { PAKISTAN_TIME_ZONE } from "@/lib/time-zone";
 import {
   formatTime,
   getCategoryLabel,
@@ -596,7 +597,7 @@ export default function MarketDashboard() {
         month: "short",
         day: "numeric",
         year: "numeric",
-        timeZone: "UTC",
+        timeZone: PAKISTAN_TIME_ZONE,
       }).format(now)
     : "—";
   const headerTime = now ? formatTime(now.toISOString()) : "—";
@@ -845,7 +846,7 @@ export default function MarketDashboard() {
                   />
                 )}
                 <div className="market-table-panel__footer">
-                  <span><Icon name="clock" size={14} />Timestamp shown in UTC</span>
+                  <span><Icon name="clock" size={14} />Timestamp shown in Pakistan time (PKT)</span>
                   <span>Previous 24h baseline · not previous poll</span>
                   {ratesError ? (
                     <span className="market-table-panel__warning">
@@ -858,9 +859,12 @@ export default function MarketDashboard() {
               </section>
 
               <footer className="page-footer">
-                <span>MERIDIAN MARKET INTELLIGENCE</span>
+                <span>PAK MARKET INTELLIGENCE</span>
                 <span>Reference information only · verify local quotations with the attributed source</span>
-                <span>UTC {now ? now.getUTCFullYear() : ""}</span>
+                <span>PKT {now ? new Intl.DateTimeFormat("en", {
+                  year: "numeric",
+                  timeZone: PAKISTAN_TIME_ZONE,
+                }).format(now) : ""}</span>
               </footer>
             </motion.div>
           </main>

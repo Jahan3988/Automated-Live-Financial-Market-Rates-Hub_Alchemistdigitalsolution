@@ -109,7 +109,8 @@ historical price snapshots or future baselines.
 Deleting a current rate cascades to its history.
 Both `recorded_at` and the other database timestamps are `timestamptz`; values
 represent instants and are stored independently of the connection time zone.
-Use UTC when formatting/displaying them.
+Keep stored/API timestamps in UTC and convert them to Pakistan Standard Time
+(`Asia/Karachi`, PKT) when displaying them in the interface.
 
 ### `public.scraper_logs`
 

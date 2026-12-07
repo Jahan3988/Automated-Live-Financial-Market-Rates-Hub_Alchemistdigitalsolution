@@ -12,6 +12,7 @@ import {
   type TooltipContentProps,
 } from "recharts";
 import { useId, useMemo, type ReactNode } from "react";
+import { PAKISTAN_TIME_ZONE } from "@/lib/time-zone";
 import { EmptyState, Skeleton } from "./components";
 import {
   formatAmount,
@@ -152,7 +153,7 @@ function formatAxisTime(value: string, range: HistoryRange): string {
   return new Intl.DateTimeFormat("en", {
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "UTC",
+    timeZone: PAKISTAN_TIME_ZONE,
   }).format(timestamp);
 }
 
@@ -420,7 +421,7 @@ export function MarketChart({
       </div>
       <div className="chart-panel__footer">
         <span className="chart-source-note">
-          Rate-history observations · UTC
+          Rate-history observations · PKT
           {plottedPoints.length < points.length ? ` · ${plottedObservationCount.toLocaleString()} of ${validPoints.length.toLocaleString()} plotted` : ""}
           {validPoints.some((point) => point.status.isEstimate) ? " · estimates marked in tooltips" : ""}
         </span>

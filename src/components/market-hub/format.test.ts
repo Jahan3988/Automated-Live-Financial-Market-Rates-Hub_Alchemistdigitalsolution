@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatQuotePrice, formatTimestamp, isLiveQuote } from "./format";
+import {
+  formatQuotePrice,
+  formatShortDate,
+  formatTime,
+  formatTimestamp,
+  isLiveQuote,
+} from "./format";
 import type { MarketRate } from "./types";
 
 function rate(overrides: Partial<MarketRate> = {}): MarketRate {
@@ -53,10 +59,13 @@ describe("market display formatting", () => {
     ).toEqual({ amount: "—", currency: null });
   });
 
-  it("formats timestamps with an explicit UTC date and time", () => {
+  it("formats timestamps using Pakistan's local date and clock time", () => {
     const formatted = formatTimestamp("2026-12-07T01:00:00.000Z");
     expect(formatted).toContain("2026");
-    expect(formatted).toContain("UTC");
+    expect(formatted).toContain("06:00");
+    expect(formatted).toContain("PKT");
+    expect(formatTime("2026-12-07T01:00:00.000Z")).toContain("06:00");
+    expect(formatShortDate("2026-12-06T20:00:00.000Z")).toContain("Dec 7");
   });
 
   it("handles invalid timestamps without throwing", () => {

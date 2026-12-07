@@ -1,7 +1,7 @@
 # Standalone market ticker widget
 
 The ticker is available at `/widget/ticker` and is designed to be embedded as
-an iframe without loading the Meridian navigation or dashboard shell.
+an iframe without loading the Pak Market navigation or dashboard shell.
 
 ## Themes and data
 
@@ -48,7 +48,7 @@ For a light news-site theme, use:
 ```
 
 If the publisher sets a Content Security Policy, its `frame-src` must allow
-the deployed Meridian host. The widget response sends
+the deployed Pak Market host. The widget response sends
 `Content-Security-Policy: frame-ancestors http: https:` only on the widget
 route so it can be embedded by external news sites. The API and administrative
 routes do not receive this framing policy. The widget does not use or expose
